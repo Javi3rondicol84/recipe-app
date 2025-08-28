@@ -1,13 +1,32 @@
-
-import './App.css'
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import './App.css';
+import Layout from './layouts/Layout';
+import Home from './pages/Home/Home';
+import Login from "./pages/Login/Login";
+import Register from "./pages/Register/Register";
+import RecipeDetails from "./components/RecipeDetails/RecipeDetails";
+// Importar otras páginas cuando estén listas
+// import Recipes from './pages/Recipes/Recipes';
+// import ShoppingList from './pages/ShoppingList/ShoppingList';
+// import Login from './pages/Login/Login';
 
 function App() {
-
-  return (
+return (
     <>
-      <h2>ssssssssssss</h2>
+      <BrowserRouter>
+        <Routes>
+          <Route path='/' element={<Layout />}> 
+            <Route path='/home' element={<Home/>}/>
+            <Route path='/login' element={<Login/>}/>
+            <Route path='/register' element={<Register/>}/>
+            <Route path="/recipe/:id" element={<RecipeDetails />} />
+     
+
+          </Route>
+        </Routes>
+      </BrowserRouter>
     </>
   )
 }
 
-export default App
+export default App;

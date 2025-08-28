@@ -1,0 +1,16 @@
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh; /* fuerza altura completa de la pantalla */
+}
+
+.wrapper > header,
+.wrapper > footer {
+  flex-shrink: 0; /* evita que Header o Footer se encojan */
+}
+
+.wrapper > main {
+  flex: 1; /* ocupa todo el espacio entre Header y Footer */
+  padding: var(--spacing-lg);
+  background-color: var(--color-background);
+}
