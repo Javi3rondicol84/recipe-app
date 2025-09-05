@@ -8,6 +8,7 @@ export default function Header() {
         <nav className="nav">
           <a href="/home" className="nav-link">Home</a>
           <a href="/recipes" className="nav-link">Recipes</a>
+          <a href="/favorites" className="nav-link">Favorites</a>
           <a href="/shopping-list" className="nav-link">Shopping List</a>
           <a href="/login" className="nav-link login">Login</a>
         </nav>

@@ -5,11 +5,171 @@ import PastaPrimavera from '../assets/img/pastaprimavera.webp';
 import Tiramisu from '../assets/img/tiramisu.avif';
 
 export const recipes = [
-  { id: 1, title: "Pasta Carbonara", time: 25, image: PastaCarbo },
-  { id: 2, title: "Chocolate Cake", time: 60, image: ChocoCake },
-  { id: 3, title: "Spaghetti Bolognese", time: 30, image: Bolognese },
-  { id: 4, title: "Tiramisu Dessert", time: 50, image: Tiramisu },
-  { id: 5, title: "Pasta Primavera", time: 40, image: PastaPrimavera },
-  { id: 6, title: "Fettuccine Alfredo", time: 35, image: PastaCarbo },
-  { id: 7, title: "Brownie", time: 45, image: ChocoCake },
+  {
+    id: 1,
+    title: "Pasta Carbonara",
+    time: 25,
+    image: PastaCarbo,
+    servings: 2,
+    difficulty: "Medio",
+    category: "Pasta",
+    description: "Una receta clásica italiana con panceta, huevo y queso pecorino.",
+    ingredients: [
+      "200g de spaghetti",
+      "100g de panceta",
+      "2 huevos",
+      "50g de queso pecorino",
+      "Sal y pimienta al gusto"
+    ],
+    steps: [
+      "Cocinar la pasta al dente.",
+      "Saltear la panceta en una sartén.",
+      "Batir los huevos con queso y pimienta.",
+      "Mezclar la pasta caliente con la panceta y la mezcla de huevo.",
+      "Servir con más queso por encima."
+    ]
+  },
+  {
+    id: 2,
+    title: "Chocolate Cake",
+    time: 60,
+    image: ChocoCake,
+    servings: 6,
+    difficulty: "Fácil",
+    category: "Postre",
+    description: "Un pastel de chocolate húmedo y esponjoso, ideal para compartir.",
+    ingredients: [
+      "200g de harina",
+      "150g de azúcar",
+      "100g de cacao en polvo",
+      "2 huevos",
+      "100g de manteca",
+      "1 taza de leche"
+    ],
+    steps: [
+      "Precalentar el horno a 180°C.",
+      "Mezclar los ingredientes secos.",
+      "Agregar huevos, leche y manteca derretida.",
+      "Verter en un molde enmantecado.",
+      "Hornear durante 35-40 minutos."
+    ]
+  },
+  {
+    id: 3,
+    title: "Spaghetti Bolognese",
+    time: 30,
+    image: Bolognese,
+    servings: 4,
+    difficulty: "Fácil",
+    category: "Pasta",
+    description: "Un plato clásico de pasta con salsa de carne y tomate.",
+    ingredients: [
+      "300g de spaghetti",
+      "250g de carne picada",
+      "1 cebolla",
+      "2 tomates maduros o salsa de tomate",
+      "Aceite de oliva, sal y pimienta"
+    ],
+    steps: [
+      "Cocinar la pasta al dente.",
+      "Sofreír la cebolla picada con la carne.",
+      "Añadir tomate y dejar reducir.",
+      "Mezclar con la pasta y servir caliente."
+    ]
+  },
+  {
+    id: 4,
+    title: "Tiramisu Dessert",
+    time: 50,
+    image: Tiramisu,
+    servings: 6,
+    difficulty: "Medio",
+    category: "Postre",
+    description: "Un postre italiano con capas de bizcochos, café y mascarpone.",
+    ingredients: [
+      "200g de bizcochos de soletilla",
+      "250g de queso mascarpone",
+      "2 huevos",
+      "100ml de café fuerte",
+      "Cacao en polvo para espolvorear"
+    ],
+    steps: [
+      "Preparar café fuerte y dejar enfriar.",
+      "Batir yemas con mascarpone y claras a punto nieve.",
+      "Remojar bizcochos en café y colocar en fuente.",
+      "Cubrir con la crema de mascarpone.",
+      "Repetir capas y espolvorear cacao por encima."
+    ]
+  },
+  {
+    id: 5,
+    title: "Pasta Primavera",
+    time: 40,
+    image: PastaPrimavera,
+    servings: 3,
+    difficulty: "Fácil",
+    category: "Pasta",
+    description: "Un plato ligero de pasta con verduras frescas salteadas.",
+    ingredients: [
+      "250g de pasta corta",
+      "1 calabacín",
+      "1 zanahoria",
+      "1 pimiento rojo",
+      "Aceite de oliva, ajo, sal y pimienta"
+    ],
+    steps: [
+      "Cortar las verduras en tiras finas.",
+      "Cocinarlas al dente en sartén con aceite y ajo.",
+      "Cocer la pasta y mezclar con las verduras.",
+      "Servir caliente con queso rallado."
+    ]
+  },
+  {
+    id: 6,
+    title: "Fettuccine Alfredo",
+    time: 35,
+    image: PastaCarbo,
+    servings: 2,
+    difficulty: "Fácil",
+    category: "Pasta",
+    description: "Una receta cremosa con manteca y queso parmesano.",
+    ingredients: [
+      "200g de fettuccine",
+      "100ml de crema de leche",
+      "50g de manteca",
+      "50g de queso parmesano",
+      "Sal y pimienta al gusto"
+    ],
+    steps: [
+      "Cocer la pasta al dente.",
+      "Derretir la manteca y mezclar con crema.",
+      "Agregar el queso parmesano y remover.",
+      "Mezclar con la pasta y servir con más queso."
+    ]
+  },
+  {
+    id: 7,
+    title: "Brownie",
+    time: 45,
+    image: ChocoCake,
+    servings: 6,
+    difficulty: "Fácil",
+    category: "Postre",
+    description: "Brownies húmedos y densos, con intenso sabor a chocolate.",
+    ingredients: [
+      "200g de chocolate negro",
+      "100g de manteca",
+      "150g de azúcar",
+      "2 huevos",
+      "100g de harina"
+    ],
+    steps: [
+      "Fundir chocolate y manteca.",
+      "Agregar azúcar y mezclar bien.",
+      "Añadir huevos y batir.",
+      "Incorporar harina hasta integrar.",
+      "Hornear 25 minutos a 180°C."
+    ]
+  }
 ];
+

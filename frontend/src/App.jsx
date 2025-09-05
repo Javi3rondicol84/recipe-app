@@ -5,10 +5,9 @@ import Home from './pages/Home/Home';
 import Login from "./pages/Login/Login";
 import Register from "./pages/Register/Register";
 import RecipeDetails from "./components/RecipeDetails/RecipeDetails";
-// Importar otras páginas cuando estén listas
-// import Recipes from './pages/Recipes/Recipes';
-// import ShoppingList from './pages/ShoppingList/ShoppingList';
-// import Login from './pages/Login/Login';
+import Recipes from "./pages/Recipes/Recipes";
+import Favorites from "./pages/Favorites/Favorites";
+import ShoppingList from "./pages/ShoppingList/ShoppingList";
 
 function App() {
 return (
@@ -17,9 +16,13 @@ return (
         <Routes>
           <Route path='/' element={<Layout />}> 
             <Route path='/home' element={<Home/>}/>
+            <Route path='' element={<Home/>}/>
             <Route path='/login' element={<Login/>}/>
             <Route path='/register' element={<Register/>}/>
             <Route path="/recipe/:id" element={<RecipeDetails />} />
+            <Route path="/recipes" element={<Recipes />} />
+            <Route path="/favorites" element={<Favorites />} />
+            <Route path="/shopping-list" element={<ShoppingList />} />
      
 
           </Route>

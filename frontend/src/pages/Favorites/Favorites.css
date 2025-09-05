@@ -1,0 +1,22 @@
+.favorites-page {
+  padding: 2rem;
+}
+
+.favorites-page h1 {
+  font-size: 2rem;
+  margin-bottom: 1.5rem;
+  color: #333;
+}
+
+.favorites-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 1.5rem;
+}
+
+.empty-message {
+  font-size: 1.2rem;
+  color: #777;
+  margin-top: 2rem;
+  text-align: center;
+}
