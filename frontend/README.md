@@ -5,6 +5,8 @@ Construida con React + Vite y pensada para conectarse a un backend futuro (Expre
 
 👉 Actualmente funciona como demo frontend, consumiendo datos locales (mock).
 
+Link deploy: recipe-app-drab-six.vercel.app
+
 ---
 
 ## 🚀 Tecnologías
