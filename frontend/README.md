@@ -1,22 +1,21 @@
-# 🍳 MyRecipe Frontend
+🍳 MyRecipe Frontend
 
-Aplicación web para gestionar recetas, listas de compras y autenticación de usuarios.  
-Construida con **React + Vite**, conectada al backend (Express + MongoDB).
+Aplicación web (MVP) para explorar y gestionar recetas de cocina.
+Construida con React + Vite y pensada para conectarse a un backend futuro (Express + MongoDB).
+
+👉 Actualmente funciona como demo frontend, consumiendo datos locales (mock).
 
 ---
 
 ## 🚀 Tecnologías
 - [React](https://react.dev/) (con Vite)
 - [React Router](https://reactrouter.com/) (navegación entre páginas)
-- [TailwindCSS](https://tailwindcss.com/) (estilos)
-- Context API (manejo de sesión y estados globales)
 - Fetch API / Axios (llamadas a la API)
 
 ---
 
 ## 📂 Estructura de carpetas
 
-```bash
 src/
 ├── api/           # Llamadas a la API centralizadas
 ├── components/    # Componentes reutilizables

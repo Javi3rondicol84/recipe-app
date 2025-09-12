@@ -3,10 +3,14 @@ import { recipes } from '../../data/recipes';
 import RecipeCard from '../../components/RecipeCard/RecipeCard';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useState, useEffect } from 'react';
+import Loader from '../../components/Loader/Loader';
 
 export default function Recipes() {
   const location = useLocation();
   const navigate = useNavigate();
+
+  // Loader
+  const [loading, setLoading] = useState(true);
 
   // Leer parámetros de URL
   const queryParams = new URLSearchParams(location.search);
@@ -19,6 +23,14 @@ export default function Recipes() {
   const [category, setCategory] = useState(categoryParam);
   const [difficulty, setDifficulty] = useState(difficultyParam);
   const [time, setTime] = useState(timeParam);
+
+  // Simular carga de recetas
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setLoading(false);
+    }, 1000);
+    return () => clearTimeout(timer);
+  }, []);
 
   // Actualizar URL al cambiar filtros
   useEffect(() => {
@@ -39,6 +51,8 @@ export default function Recipes() {
     const matchesTime = time ? recipe.time <= Number(time) : true;
     return matchesSearch && matchesCategory && matchesDifficulty && matchesTime;
   });
+
+  if (loading) return <Loader />;
 
   return (
     <div className="recipes-page">

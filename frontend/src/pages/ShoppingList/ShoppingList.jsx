@@ -1,14 +1,41 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import './ShoppingList.css';
+import Loader from '../../components/Loader/Loader';
 
 export default function ShoppingList() {
-  // Lista simulada, más adelante se reemplaza por datos de backend
-  const [items, setItems] = useState([
-    { id: 1, name: 'Tomatoes', checked: false },
-    { id: 2, name: 'Flour', checked: true },
-    { id: 3, name: 'Milk', checked: false },
-  ]);
+  const [loading, setLoading] = useState(true);
+
+  const [items, setItems] = useState([]);
   const [newItem, setNewItem] = useState('');
+
+  // Al iniciar, leo localStorage
+  useEffect(() => {
+    const storedItems = localStorage.getItem("shoppingList");
+    if (storedItems) {
+      setItems(JSON.parse(storedItems));
+      setLoading(false);
+    } else {
+      // Si no hay nada en localStorage, simulo carga inicial
+      const timer = setTimeout(() => {
+        const initialItems = [
+          { id: 1, name: 'Tomatoes', checked: false },
+          { id: 2, name: 'Flour', checked: true },
+          { id: 3, name: 'Milk', checked: false },
+        ];
+        setItems(initialItems);
+        setLoading(false);
+      }, 1000);
+
+      return () => clearTimeout(timer);
+    }
+  }, []);
+
+  // Guardar en localStorage cuando items cambien
+  useEffect(() => {
+    if (!loading) {
+      localStorage.setItem("shoppingList", JSON.stringify(items));
+    }
+  }, [items, loading]);
 
   const handleAdd = (e) => {
     e.preventDefault();
@@ -29,6 +56,8 @@ export default function ShoppingList() {
   const removeItem = (id) => {
     setItems(items.filter(item => item.id !== id));
   };
+
+  if (loading) return <Loader />;
 
   return (
     <div className="shopping-page">

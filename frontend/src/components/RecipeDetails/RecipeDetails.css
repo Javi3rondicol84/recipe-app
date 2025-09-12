@@ -82,10 +82,27 @@
   color: #444;
 }
 
-/* Botón guardar */
+/* Botón volver */
+.back-button {
+  background-color: var(--color-secondary);
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  margin-bottom: 1rem;
+  font-weight: bold;
+  transition: background-color 0.2s ease;
+}
+
+.back-button:hover {
+  background-color: var(--color-primary);
+}
+
+/* Botón guardar receta */
 .recipe-button {
   display: block;
-  margin: 2rem auto 0;
+  margin: 1.5rem auto 0;
   padding: 0.8rem 2rem;
   background: #ff7043;
   color: #fff;
@@ -99,5 +116,26 @@
 
 .recipe-button:hover {
   background: #ff5722;
+  transform: scale(1.05);
+}
+
+/* Botón favorito */
+.favorite-button {
+  display: block;
+  margin: 1rem auto 0;
+  padding: 0.7rem 2rem;
+  background: #fff;
+  color: #ff7043;
+  font-size: 1rem;
+  font-weight: bold;
+  border: 2px solid #ff7043;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.favorite-button:hover {
+  background: #ff7043;
+  color: #fff;
   transform: scale(1.05);
 }

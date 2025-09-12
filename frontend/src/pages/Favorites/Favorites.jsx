@@ -1,18 +1,30 @@
 import './Favorites.css';
-import { recipes } from '../../data/recipes';
 import RecipeCard from '../../components/RecipeCard/RecipeCard';
+import { useEffect, useState } from 'react';
+import Loader from '../../components/Loader/Loader';
 
 export default function Favorites() {
-  // Por ahora simulamos que el usuario tiene 2 recetas favoritas
-  const favoriteRecipes = recipes.slice(0, 2);
+  const [loading, setLoading] = useState(true);
+  const [favorites, setFavorites] = useState([]);
+
+  // cargar favoritos de localStorage
+  useEffect(() => {
+    const stored = localStorage.getItem("favorites");
+    if (stored) {
+      setFavorites(JSON.parse(stored));
+    }
+    setLoading(false);
+  }, []);
+
+  if (loading) return <Loader />;
 
   return (
     <div className="favorites-page">
       <h1>My Favorites</h1>
 
-      {favoriteRecipes.length > 0 ? (
+      {favorites.length > 0 ? (
         <div className="favorites-grid">
-          {favoriteRecipes.map((recipe) => (
+          {favorites.map((recipe) => (
             <RecipeCard
               key={recipe.id}
               id={recipe.id}

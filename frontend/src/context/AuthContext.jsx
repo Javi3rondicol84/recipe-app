@@ -7,12 +7,19 @@ export function AuthProvider({ children }) {
     const [isLoggedIn, setIsLoggedIn] = useState(false);
 
     const login = (username, password) => {
-        const mockUser = { id: 1, name: username, email: `${username}@mail.com` };
-        setUser(mockUser);
+        let loggedUser;
+
+        if (username === "admin" && password === "1234") {
+            loggedUser = { username, role: "admin" };
+        } else {
+            loggedUser = { username, role: "user" };
+        }
+
+        setUser(loggedUser);
         setIsLoggedIn(true);
 
-        localStorage.setItem('user', JSON.stringify(mockUser));
-    }
+        localStorage.setItem("user", JSON.stringify(loggedUser));
+    };
 
     const logout = () => {
         setUser(null);
