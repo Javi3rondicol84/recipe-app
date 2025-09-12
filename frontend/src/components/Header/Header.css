@@ -73,6 +73,7 @@
   border: 1px solid white;
   padding: 0.3rem 0.6rem;
   border-radius: var(--radius-sm);
+  background-color: var(--color-primary);
 }
 
 .nav-link.login:hover {
